@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>snip — link shortener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Snip home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>snip<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Your links, neatly organized</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✳</span> SMALL LINKS. BIG POSSIBILITIES.</div>
+            <h1>Make it short.<br /><span>Make it snip.</span></h1>
+            <p class="hero-description">Long links have a way of getting in the way. Give yours a clean little shortcut.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-link">↗</div>
+            <span class="art-star star-one">✳</span>
+            <span class="art-star star-two">✦</span>
+            <span class="art-dot"></span>
+          </div>
+        </section>
+
+        <section class="shortener-card" aria-labelledby="shorten-title">
+          <div class="card-heading">
+            <div class="heading-icon" aria-hidden="true">↗</div>
+            <div>
+              <h2 id="shorten-title">Shorten a link</h2>
+              <p>Paste a long URL and we’ll make it nice and snippy.</p>
+            </div>
+          </div>
+          <form id="shorten-form">
+            <label for="url-input">Your destination URL</label>
+            <div class="input-row">
+              <div class="url-input-wrap">
+                <span class="input-icon" aria-hidden="true">◎</span>
+                <input id="url-input" name="url" type="url" placeholder="https://example.com/my-super-long-link" autocomplete="url" required />
+              </div>
+              <button id="shorten-button" type="submit"><span>Shorten link</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <div id="result" class="result" hidden></div>
+        </section>
+
+        <section class="links-section" aria-labelledby="links-title">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">YOUR LITTLE LINK LIBRARY</div>
+              <h2 id="links-title">Recent links <span id="link-count" class="count-pill">0</span></h2>
+            </div>
+            <button id="refresh-button" class="refresh-button" type="button" aria-label="Refresh links" title="Refresh links">↻</button>
+          </div>
+          <div id="links-list" class="links-list"></div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><span>↗</span></div>
+            <h3>No links yet</h3>
+            <p>Your freshly snipped links will be waiting here.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer><span class="footer-mark">s.</span> A little less link. A lot more lovely.</footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
